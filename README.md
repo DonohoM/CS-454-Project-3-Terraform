@@ -196,3 +196,4 @@ Three commands fail on purpose: connecting to Redis from the host (03) and conne
 - [Exercise 03: Compose services](https://github.com/UAH-Computer-Science/cs454-Course-Exercises/tree/main/exercise-03-compose-services): application source
 - [Exercise 06: Terraform IaC](https://github.com/UAH-Computer-Science/cs454-Course-Exercises/tree/main/exercise-06-terraform-iac): Terraform patterns
 - [Terraform CLI documentation](https://developer.hashicorp.com/terraform/cli) and [Docker provider documentation](https://registry.terraform.io/providers/kreuzwerker/docker/latest/docs)
+- Claude Code: Readme Assistance
