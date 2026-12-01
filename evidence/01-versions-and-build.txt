@@ -1,0 +1,62 @@
+$ terraform version
+Terraform v1.17.2
+on darwin_arm64
++ provider registry.terraform.io/kreuzwerker/docker v4.6.0
+
+[exit code 0]
+
+$ docker version --format 'client {{.Client.Version}}, server {{.Server.Version}} {{.Server.Os}}/{{.Server.Arch}}'
+client 29.8.0, server 29.8.0 linux/arm64
+[exit code 0]
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+[exit code 0]
+
+$ docker build -t cs454-project3-api:1.0 ./app
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 119B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:20-alpine
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 28B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#5 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 0.0s done
+#5 DONE 0.0s
+
+#6 [2/3] WORKDIR /app
+#6 CACHED
+
+#7 [3/3] COPY app.js .
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:8ab1e6eb87aa11ee4ad3bedf1b85fa10c97f0d95c18d773768edb64f0617e0ce done
+#8 exporting config sha256:378b65d96ce75668a2756eff39f633ef409f2476744b81d47f7144808a5409fd done
+#8 exporting attestation manifest sha256:4ee407ef736a0ea8f0d490062b2ed6ead6f9c53e1581b1a813fbd39cca12b747 done
+#8 exporting manifest list sha256:fec8988d097ca42b4d87d5fa73675ce37d22ae2cf8eae5ea0efd736cd632b860 done
+#8 naming to docker.io/library/cs454-project3-api:1.0 done
+#8 unpacking to docker.io/library/cs454-project3-api:1.0 done
+#8 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/rvw4rofxp8z91u50vomuu6pby
+[exit code 0]
+
+$ docker image inspect --format '{{.Id}} {{.RepoTags}} {{.Created}}' cs454-project3-api:1.0
+sha256:fec8988d097ca42b4d87d5fa73675ce37d22ae2cf8eae5ea0efd736cd632b860 [cs454-project3-api:1.0] 2026-11-30T22:50:29.418212174Z
+[exit code 0]
+

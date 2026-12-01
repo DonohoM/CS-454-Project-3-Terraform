@@ -1,0 +1,218 @@
+# Remove the API container outside Terraform, then plan and repair
+$ docker rm -f cs454-project3-dev-api
+cs454-project3-dev-api
+[exit code 0]
+
+$ terraform state list
+data.docker_image.api
+docker_container.api
+docker_container.redis
+docker_image.redis
+docker_network.app
+docker_volume.redis_data
+[exit code 0]
+
+$ terraform plan
+data.docker_image.api: Reading...
+docker_volume.redis_data: Refreshing state... [id=cs454-project3-dev-redis-data]
+docker_network.app: Refreshing state... [id=4c3a6b59dc161227050e59f4a8bec206f8dd7de3f9ca025b8cb8d40cb6eb4ec4]
+docker_image.redis: Refreshing state... [id=sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499redis:7-alpine]
+data.docker_image.api: Read complete after 0s [id=sha256:fec8988d097ca42b4d87d5fa73675ce37d22ae2cf8eae5ea0efd736cd632b860]
+docker_container.redis: Refreshing state... [id=c96d73e1d934009992d6b31d2f7d8f515a0c0d51f390bee46a393fc331798430]
+docker_container.api: Refreshing state... [id=036bc9d492d1dadfdf21e9245502fa2d48a37e695b55d551d1d6b48a4f7bb9f1]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # docker_container.api will be created
+  + resource "docker_container" "api" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = [
+          + "REDIS_HOST=cs454-project3-dev-redis",
+          + "REDIS_PORT=6379",
+          + "SERVICE_NAME=cs454-project3-dev-api",
+        ]
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = "sha256:fec8988d097ca42b4d87d5fa73675ce37d22ae2cf8eae5ea0efd736cd632b860"
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "cs454-project3-dev-api"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + platform                                    = (known after apply)
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels (known after apply)
+
+      + networks_advanced {
+          + aliases        = []
+          + driver_opts    = []
+          + link_local_ips = []
+          + name           = "cs454-project3-dev-net"
+            # (3 unchanged attributes hidden)
+        }
+
+      + ports {
+          + external = 8081
+          + internal = 3000
+          + ip       = "127.0.0.1"
+          + protocol = "tcp"
+        }
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
+[exit code 0]
+
+$ terraform apply -auto-approve
+data.docker_image.api: Reading...
+docker_volume.redis_data: Refreshing state... [id=cs454-project3-dev-redis-data]
+docker_network.app: Refreshing state... [id=4c3a6b59dc161227050e59f4a8bec206f8dd7de3f9ca025b8cb8d40cb6eb4ec4]
+docker_image.redis: Refreshing state... [id=sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499redis:7-alpine]
+data.docker_image.api: Read complete after 0s [id=sha256:fec8988d097ca42b4d87d5fa73675ce37d22ae2cf8eae5ea0efd736cd632b860]
+docker_container.redis: Refreshing state... [id=c96d73e1d934009992d6b31d2f7d8f515a0c0d51f390bee46a393fc331798430]
+docker_container.api: Refreshing state... [id=036bc9d492d1dadfdf21e9245502fa2d48a37e695b55d551d1d6b48a4f7bb9f1]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # docker_container.api will be created
+  + resource "docker_container" "api" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = [
+          + "REDIS_HOST=cs454-project3-dev-redis",
+          + "REDIS_PORT=6379",
+          + "SERVICE_NAME=cs454-project3-dev-api",
+        ]
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = "sha256:fec8988d097ca42b4d87d5fa73675ce37d22ae2cf8eae5ea0efd736cd632b860"
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "cs454-project3-dev-api"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + platform                                    = (known after apply)
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels (known after apply)
+
+      + networks_advanced {
+          + aliases        = []
+          + driver_opts    = []
+          + link_local_ips = []
+          + name           = "cs454-project3-dev-net"
+            # (3 unchanged attributes hidden)
+        }
+
+      + ports {
+          + external = 8081
+          + internal = 3000
+          + ip       = "127.0.0.1"
+          + protocol = "tcp"
+        }
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+docker_container.api: Creating...
+docker_container.api: Creation complete after 0s [id=b1840c06be559626e339acc76fd589002baee6fab726c9bb4f4167016f98ea54]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+api_container = "cs454-project3-dev-api"
+api_url = "http://localhost:8081"
+redis_container = "cs454-project3-dev-redis"
+redis_volume = "cs454-project3-dev-redis-data"
+[exit code 0]
+
+$ curl -sS http://localhost:8081
+{
+  "service": "cs454-project3-dev-api",
+  "hostname": "b1840c06be55",
+  "pid": 1,
+  "localCount": 1,
+  "redisCount": 11,
+  "redisHost": "cs454-project3-dev-redis",
+  "redisError": null,
+  "path": "/",
+  "timestamp": "2026-11-30T22:51:44.086Z"
+}[exit code 0]
+
+$ terraform plan
+data.docker_image.api: Reading...
+docker_volume.redis_data: Refreshing state... [id=cs454-project3-dev-redis-data]
+docker_network.app: Refreshing state... [id=4c3a6b59dc161227050e59f4a8bec206f8dd7de3f9ca025b8cb8d40cb6eb4ec4]
+docker_image.redis: Refreshing state... [id=sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499redis:7-alpine]
+data.docker_image.api: Read complete after 0s [id=sha256:fec8988d097ca42b4d87d5fa73675ce37d22ae2cf8eae5ea0efd736cd632b860]
+docker_container.redis: Refreshing state... [id=c96d73e1d934009992d6b31d2f7d8f515a0c0d51f390bee46a393fc331798430]
+docker_container.api: Refreshing state... [id=b1840c06be559626e339acc76fd589002baee6fab726c9bb4f4167016f98ea54]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+[exit code 0]
+

@@ -1,0 +1,20 @@
+$ terraform state list
+data.docker_image.api
+docker_container.api
+docker_container.redis
+docker_image.redis
+docker_network.app
+docker_volume.redis_data
+[exit code 0]
+
+$ docker network inspect cs454-project3-dev-net --format '{{range .Containers}}{{println .Name}}{{end}}'
+cs454-project3-dev-api
+cs454-project3-dev-redis
+
+[exit code 0]
+
+$ docker volume ls --filter name=cs454-project3
+DRIVER    VOLUME NAME
+local     cs454-project3-dev-redis-data
+[exit code 0]
+

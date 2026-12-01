@@ -1,0 +1,166 @@
+# Before: endpoint and container IDs
+$ terraform output -raw api_url
+http://localhost:8080[exit code 0]
+
+$ docker ps --no-trunc --filter name=cs454-project3 --format '{{.Names}} {{.ID}} {{.Ports}}'
+cs454-project3-dev-api 563554696b06c1bb338c10b15813c76b2ed70aa31084d6d6d9ea660ce6d342bf 127.0.0.1:8080->3000/tcp
+cs454-project3-dev-redis 61a06f507e4bff8af255ba3a249572570a4752eaab6a74c0763ba37ef7ecc432 6379/tcp
+[exit code 0]
+
+# Change host_port from 8080 to 8081
+$ perl -pi -e 's/^host_port = 8080/host_port = 8081/' terraform.tfvars
+[exit code 0]
+
+$ grep host_port terraform.tfvars
+host_port = 8081
+[exit code 0]
+
+$ terraform plan -out=change.tfplan
+data.docker_image.api: Reading...
+docker_volume.redis_data: Refreshing state... [id=cs454-project3-dev-redis-data]
+docker_image.redis: Refreshing state... [id=sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499redis:7-alpine]
+docker_network.app: Refreshing state... [id=4c3a6b59dc161227050e59f4a8bec206f8dd7de3f9ca025b8cb8d40cb6eb4ec4]
+data.docker_image.api: Read complete after 0s [id=sha256:fec8988d097ca42b4d87d5fa73675ce37d22ae2cf8eae5ea0efd736cd632b860]
+docker_container.redis: Refreshing state... [id=61a06f507e4bff8af255ba3a249572570a4752eaab6a74c0763ba37ef7ecc432]
+docker_container.api: Refreshing state... [id=563554696b06c1bb338c10b15813c76b2ed70aa31084d6d6d9ea660ce6d342bf]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # docker_container.api must be replaced
+-/+ resource "docker_container" "api" {
+      + bridge                                      = (known after apply)
+      ~ command                                     = [
+          - "node",
+          - "app.js",
+        ] -> (known after apply)
+      + container_logs                              = (known after apply)
+      - cpu_shares                                  = 0 -> null
+      - device_cgroup_rules                         = [] -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      ~ entrypoint                                  = [
+          - "docker-entrypoint.sh",
+        ] -> (known after apply)
+      + exit_code                                   = (known after apply)
+      - group_add                                   = [] -> null
+      ~ hostname                                    = "563554696b06" -> (known after apply)
+      ~ id                                          = "563554696b06c1bb338c10b15813c76b2ed70aa31084d6d6d9ea660ce6d342bf" -> (known after apply)
+      ~ init                                        = false -> (known after apply)
+      ~ ipc_mode                                    = "private" -> (known after apply)
+      ~ log_driver                                  = "json-file" -> (known after apply)
+      - log_opts                                    = {} -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_swap                                 = 0 -> null
+        name                                        = "cs454-project3-dev-api"
+      ~ network_data                                = [
+          - {
+              - gateway                   = "172.19.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.19.0.3"
+              - ip_prefix_length          = 16
+              - mac_address               = "26:3b:ff:bc:e4:a9"
+              - network_name              = "cs454-project3-dev-net"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> (known after apply)
+      ~ platform                                    = "linux" -> (known after apply)
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      ~ runtime                                     = "runc" -> (known after apply)
+      ~ security_opts                               = [] -> (known after apply)
+      ~ shm_size                                    = 64 -> (known after apply)
+      + stop_signal                                 = (known after apply)
+      ~ stop_timeout                                = 0 -> (known after apply)
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - working_dir                                 = "/app" -> null
+        # (21 unchanged attributes hidden)
+
+      ~ healthcheck (known after apply)
+
+      ~ labels (known after apply)
+
+      - networks_advanced {
+          - aliases        = [] -> null
+          - driver_opts    = [] -> null
+          - gw_priority    = 0 -> null
+          - link_local_ips = [] -> null
+          - name           = "cs454-project3-dev-net" -> null
+            # (3 unchanged attributes hidden)
+        }
+      + networks_advanced {
+          + aliases        = []
+          + driver_opts    = []
+          + link_local_ips = []
+          + name           = "cs454-project3-dev-net"
+            # (3 unchanged attributes hidden)
+        }
+
+      ~ ports {
+          ~ external = 8080 -> 8081 # forces replacement
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  ~ api_url         = "http://localhost:8080" -> "http://localhost:8081"
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: change.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "change.tfplan"
+[exit code 0]
+
+$ terraform apply change.tfplan
+docker_container.api: Destroying... [id=563554696b06c1bb338c10b15813c76b2ed70aa31084d6d6d9ea660ce6d342bf]
+docker_container.api: Destruction complete after 0s
+docker_container.api: Creating...
+docker_container.api: Creation complete after 0s [id=bbab3cba23f01ed331d870b817eb3df3319fd401f12d595fe845fb0ac79e2761]
+
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+
+Outputs:
+
+api_container = "cs454-project3-dev-api"
+api_url = "http://localhost:8081"
+redis_container = "cs454-project3-dev-redis"
+redis_volume = "cs454-project3-dev-redis-data"
+[exit code 0]
+
+# After: new endpoint. API container ID changed; Redis container ID did not.
+$ terraform output -raw api_url
+http://localhost:8081[exit code 0]
+
+$ docker ps --no-trunc --filter name=cs454-project3 --format '{{.Names}} {{.ID}} {{.Ports}}'
+cs454-project3-dev-api bbab3cba23f01ed331d870b817eb3df3319fd401f12d595fe845fb0ac79e2761 127.0.0.1:8081->3000/tcp
+cs454-project3-dev-redis 61a06f507e4bff8af255ba3a249572570a4752eaab6a74c0763ba37ef7ecc432 6379/tcp
+[exit code 0]
+
+$ curl -sS http://localhost:8081
+{
+  "service": "cs454-project3-dev-api",
+  "hostname": "bbab3cba23f0",
+  "pid": 1,
+  "localCount": 1,
+  "redisCount": 3,
+  "redisHost": "cs454-project3-dev-redis",
+  "redisError": null,
+  "path": "/",
+  "timestamp": "2026-11-30T22:51:30.280Z"
+}[exit code 0]
+
+$ curl -sS --max-time 3 http://localhost:8080
+curl: (7) Failed to connect to localhost port 8080 after 0 ms: Couldn't connect to server
+[exit code 7]
+
